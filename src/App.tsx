@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ChevronDown, ClipboardCheck, TrendingUp, Workflow, ShieldCheck, BarChart3, Monitor, Mail, Phone, Menu, Linkedin, ExternalLink, X } from 'lucide-react';
+import { ChevronDown, ClipboardCheck, TrendingUp, Workflow, ShieldCheck, BarChart3, Monitor, Mail, Menu, Linkedin, ExternalLink, Download, X } from 'lucide-react';
 
 function App() {
   const [activeSection, setActiveSection] = useState('hero');
@@ -74,7 +74,35 @@ function App() {
     }
   ];
 
-  const projects: { title: string; subtitle: string; category: string; highlights: string[] }[] = [];
+  const projects: { title: string; subtitle: string; category: string; highlights: string[] }[] = [
+    {
+      title: "Automated Monitoring Dashboard",
+      subtitle: "Infosys Limited · Client: Aetna CVS Health",
+      category: "Process Automation",
+      highlights: [
+        "Developed an automated monitoring dashboard integrating Leap with mainframe systems.",
+        "Decreased incident volume by nearly 50% during peak operating periods."
+      ]
+    },
+    {
+      title: "Operational Bottleneck Resolution",
+      subtitle: "Infosys Limited · Client: Aetna CVS Health",
+      category: "Root Cause Analysis",
+      highlights: [
+        "Eliminated 2 recurring operational bottlenecks through root cause analysis (RCA), business process optimisation, workflow analysis, and targeted code changes.",
+        "Earned the Client Award and Insta Award in December 2022 for improving system reliability and resolving operational bottlenecks."
+      ]
+    },
+    {
+      title: "Requirements Management Across 12 Services",
+      subtitle: "Infosys Limited · Client: Northwestern Mutual",
+      category: "Business Analysis",
+      highlights: [
+        "Translated business and technical requirements across 12 services into user stories, functional specifications, and acceptance criteria, reducing development rework.",
+        "Led requirements elicitation and stakeholder workshops with Product Owners, business stakeholders, and development teams."
+      ]
+    }
+  ];
 
   const skillCategories = [
     {
@@ -105,7 +133,7 @@ function App() {
     {
       icon: Monitor,
       title: "Tools & Technologies",
-      skills: ["Jira", "Confluence", "Microsoft 365", "Mainframe Systems", "Leap"]
+      skills: ["Jira", "Confluence", "Microsoft 365", "Mainframe Systems", "Leap", "COBOL", "JCL", "Db2", "ServiceNow"]
     }
   ];
 
@@ -138,12 +166,12 @@ function App() {
     { title: "Generative AI Leader", platform: "Google Cloud", description: "Oct 2026", link: "" },
     { title: "Google AI Essentials Specialization", platform: "Google", description: "Sep 2026", link: "" },
     { title: "Introduction to Cyber Security", platform: "Infosys Lex", description: "", link: "" },
-    { title: "Microsoft Power BI Developer", platform: "Professional Development", description: "", link: "" },
-    { title: "Microsoft Power BI Advanced Developer", platform: "Professional Development", description: "", link: "" },
-    { title: "Business Intelligence Associate", platform: "Professional Development", description: "", link: "" },
-    { title: "Data Management Associate", platform: "Professional Development", description: "", link: "" },
-    { title: "Data Consulting Basics", platform: "Professional Development", description: "", link: "" },
-    { title: "Generative AI", platform: "Professional Development", description: "", link: "" }
+    { title: "Microsoft Power BI Developer", platform: "Infosys Lex", description: "", link: "" },
+    { title: "Microsoft Power BI Advanced Developer", platform: "Infosys Lex", description: "", link: "" },
+    { title: "Business Intelligence Associate", platform: "Infosys Lex", description: "", link: "" },
+    { title: "Data Management Associate", platform: "Infosys Lex", description: "", link: "" },
+    { title: "Data Consulting Basics", platform: "Infosys Lex", description: "", link: "" },
+    { title: "Generative AI", platform: "Infosys Lex", description: "", link: "" }
   ];
 
   return (
@@ -253,17 +281,25 @@ function App() {
               {summary}
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
+              <a
+                href="Swagat_Raj_Nayak_CV.pdf"
+                download="Swagat_Raj_Nayak_CV.pdf"
+                className="inline-flex items-center justify-center gap-2 bg-brown text-white px-10 py-4 font-light tracking-wide hover:bg-black transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+              >
+                <Download className="w-4 h-4" />
+                DOWNLOAD CV
+              </a>
               <button
                 onClick={() => scrollToSection('experience')}
                 className="bg-black text-white px-10 py-4 font-light tracking-wide hover:bg-brown transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
               >
-                🚀 VIEW EXPERIENCE
+                VIEW EXPERIENCE
               </button>
               <button
                 onClick={() => scrollToSection('contact')}
                 className="border border-black text-black px-10 py-4 font-light tracking-wide hover:bg-black hover:text-white transition-all duration-300"
               >
-                📬 CONTACT
+                CONTACT
               </button>
             </div>
           </div>
@@ -372,11 +408,11 @@ function App() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-display text-black mb-8 tracking-wide leading-tight break-words">PROJECTS</h2>
             <div className="w-16 h-0.5 bg-brown mx-auto mb-8"></div>
             <p className="text-lg text-brown max-w-2xl mx-auto font-light">
-              Academic and industry projects in airport operations, general aviation, and aerospace supply chain strategy.
+              Selected delivery work for insurance and health insurance clients.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-3 gap-8">
             {projects.map((project, index) => (
               <div
                 key={index}
@@ -591,15 +627,6 @@ function App() {
           </div>
 
           <div className="flex flex-col items-center space-y-8 max-w-md mx-auto">
-            <div className="flex items-center">
-              <Phone className="w-6 h-6 text-brown mr-6" />
-              <a
-                href="tel:+353899404841"
-                className="text-white/80 font-light hover:text-white transition-colors"
-              >
-                +353 89 940 4841
-              </a>
-            </div>
             <div className="flex items-center">
               <Linkedin className="w-6 h-6 text-brown mr-6" />
               <a
